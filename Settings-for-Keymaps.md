@@ -4,9 +4,11 @@ Since version v1.5.0, Markdown Writer has removed all default keymaps existed in
 
 ### Add your keymaps
 
-To add keymaps, **just run command `Markdown Writer: Create Default Keymaps`**. It will append a list of default Markdown Writer keymaps to your keymap configuration and open the file. Then you can modify the keymaps as needed.
+To add keymaps, **just run command `Markdown Writer: Create Default Keymaps`** (`cmd + shift + p`).
 
-Alternatively, you can manually edit in your keymap configuration file (menubar -> `Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
+It will append a list of default Markdown Writer keymaps to your keymap configuration and open the file. Then you can modify the keymaps as needed.
+
+Alternatively, you can manually edit in your keymap configuration file (`Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
 
 ``` coffee
 ".platform-darwin atom-text-editor[data-grammar~='gfm']":
