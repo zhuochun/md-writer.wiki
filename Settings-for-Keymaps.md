@@ -1,16 +1,12 @@
-## Add Keymaps
+## Settings for Keymaps
 
-Since version v1.5.0, Markdown Writer has removed all default keymaps to make them optional.
+Since version v1.5.0, Markdown Writer has removed all default keymaps existed in previous versions. It gives users more control over the keymaps.
 
-To add any key map, you can do it in your Keymap configuration file.
+### Add your keymaps
 
-### Create default keymaps
+To add keymaps, **just run command `Markdown Writer: Create Default Keymaps`**. It will append a list of default Markdown Writer keymaps to your keymap configuration and open the file. Then you can modify the keymaps as needed.
 
-You can run command `Markdown Writer: Create Default Keymaps` to append a list of default keymaps to your Keymap configuration, and you can modify them as you wanted.
-
-### Create default keymaps (manually)
-
-You can also copy-paste the default set of keymaps provided:
+Alternatively, you can manually edit in your keymap configuration file (menubar -> `Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
 
 ``` coffee
 ".platform-darwin atom-text-editor[data-grammar~='gfm']":
@@ -35,3 +31,7 @@ You can also copy-paste the default set of keymaps provided:
   "cmd-j cmd-d": "markdown-writer:jump-between-reference-definition"
   "cmd-j cmd-t": "markdown-writer:jump-to-next-table-cell"
 ```
+
+Markdown Writer provides more commands, refer to these [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21) that you can map.
+
+Happy writing :pencil2: 
