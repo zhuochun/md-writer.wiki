@@ -1,6 +1,12 @@
-### Basic Settings:
+### Basic Settings
 
-[3ecd2daa]: https://github.com/atom/settings-view/issues/356 "Viewing a package's settings should activate it"
+Basic settings are available in settings. To go to Settings: `cmd-,` -> Packages -> Markdown-Writer -> Settings.
+
+> If you do not see any settings (due to a [Atom's bug][3ecd2daa]), please activate Markdown-Writer using command (e.g. Open Cheat Sheet). Then close and reopen the Settings page.
+
+  [3ecd2daa]: https://github.com/atom/settings-view/issues/356 "Viewing a package's settings should activate it"
+
+The list of default configurations:
 
 - **siteEngine**: The static engine of your blog.
 - **siteLocalDir**: The path to the directory of your blog.
@@ -13,25 +19,19 @@
 - **urlForPosts**: The URL to posts `JSON` file. Refer to next section.
 - **urlForCategories**: The URL to categories `JSON` file. Refer to next section.
 
-### Project Specific Settings:
+### Project Specific Settings
 
-Create a `_mdwriter.cson` file under your project/blog. Read this [config file][example_config] for an example.
+Create a `_mdwriter.cson` file under your project/blog. Refer to [this full documentation](https://github.com/zhuochun/md-writer/wiki/Settings-for-individual-projects).
 
-[example_config]: https://github.com/zhuochun/zhuochun.github.io/blob/cb34e3c16d42c52b281c34920ad55bbca223ac23/_mdwriter.cson "zhuochun.github.io"
+### Global Advance Settings
 
-### Advance Settings:
+For all settings listed in project specific settings section, you can set them globally.
 
-To change these settings, you need to edit in `Atom -> Your Config` file or in your projects' specific setting files.
-
-- **siteLinkPath**: Define path (string) to a `.cson` file that stores all links added for automatic linking next time. Default uses `markdown-writer-links.cson` in Atom's config directory.
-- **frontMatter**: Define front matter (string) used when create new post/draft.
-- **codeblock**: Define fenced code block (object). Default uses GitHub's fenced code block.
-- **imageTag**: Define image tag inserted (string). Default uses `![alt](img-url)`.
-- **projectConfigFile**: Define the project specific `.cson` config file (string). Default uses `_mdwriter.cson`.
+Go and edit in `Atom -> Your Config` file, find `'markdown-writer':` key and append the configurations under it.
 
 This is an example of advance configuration:
 
-```coffee
+``` cson
 'markdown-writer':
   # sync the saved links in dropbox
   'siteLinkPath': '/Users/zhuochun/Dropbox/blog/links.cson'
