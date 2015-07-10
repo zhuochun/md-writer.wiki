@@ -1,12 +1,10 @@
-## Settings for Keymaps
-
 Since version v1.5.0, Markdown Writer has removed all default keymaps existed in previous versions. It gives users more control over the keymaps.
 
 ### Add your keymaps
 
-To add keymaps, **just run command `Markdown Writer: Create Default Keymaps`** (`cmd + shift + p`).
+To add the original default keymaps, **just run command `Markdown Writer: Create Default Keymaps`** (`cmd + shift + p`).
 
-It will append a list of default Markdown Writer keymaps to your keymap configuration and open the file. Then you can modify the keymaps as needed.
+It will open your keymap configuration file and append the list of Markdown Writer keymaps in it. You can modify the keymaps as needed.
 
 Alternatively, you can manually edit in your keymap configuration file (`Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
 
