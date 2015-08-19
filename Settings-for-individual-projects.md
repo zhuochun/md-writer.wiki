@@ -1,13 +1,15 @@
-Markdown Writer supports project specific configurations!
+Markdown Writer supports global and project specific configurations!
+
+> These configurations can be added to your Atom's config as well. Project's specific configurations will take priority.
 
 ## Setup
 
 Create a `_mdwriter.cson` file under your project/blog. Modify these available settings in it:
 
 ``` cson
-# static engine of your blog
+# static engine of your blog ("general", "jekyll", "hexo", "html", "octopress")
 siteEngine: "general"
-# root directory of your blog
+# absolute path to the root directory of your blog
 siteLocalDir: "/path/to/your/local/directory"
 # directory to drafts from the root of siteLocalDir
 siteDraftsDir: "_drafts/"
@@ -38,7 +40,7 @@ date: "<date>"
 """
 # absolute path to a .cson file that stores links added for automatic linking
 siteLinkPath: "path/to/links.cson"
-# reference tag insert position (paragraph or article)
+# reference tag insert position ("paragraph" or "article")
 referenceInsertPosition: "paragraph"
 # reference tag indent space (0 or 2)
 referenceIndentLength: 2
@@ -48,27 +50,27 @@ imageTag: "![<alt>](<src>)"
 # for `regexBefore`, `regexAfter`, DO NOT use capture group, it could break things!
 # use non-capturing group `(?:)` instead.
 textStyles:
-    code: before: "`", after: "`"
-    bold: before: "**", after: "**"
-    italic: before: "_", after: "_"
-    keystroke: before: "<kbd>", after: "</kbd>"
-    strikethrough: before: "~~", after: "~~"
-    codeblock:
+  code: before: "`", after: "`"
+  bold: before: "**", after: "**"
+  italic: before: "_", after: "_"
+  keystroke: before: "<kbd>", after: "</kbd>"
+  strikethrough: before: "~~", after: "~~"
+  codeblock:
     before: "```\n"
     after: "\n```"
     regexBefore: "```(?:[\\w- ]+)?\\n"
     regexAfter: "\\n```"
 lineStyles:
-    h1: before: "# "
-    h2: before: "## "
-    h3: before: "### "
-    h4: before: "#### "
-    h5: before: "##### "
-    ul: before: "- ", regexBefore: "(?:-|\\*|\\d+\\.)\\s"
-    ol: before: "0. ", regexBefore: "(?:-|\\*|\\d+\\.)\\s"
-    task: before: "- [ ] ", regexBefore: "(?:- \\[ ]|- \\[x]|- \\[X]|-|\\*)\\s"
-    taskdone: before: "- [x] ", regexBefore: "(?:- \\[ ]|- \\[x]|- \\[X]|-|\\*)\\s"
-    blockquote: before: "> "
+  h1: before: "# "
+  h2: before: "## "
+  h3: before: "### "
+  h4: before: "#### "
+  h5: before: "##### "
+  ul: before: "- ", regexBefore: "(?:-|\\*|\\d+\\.)\\s"
+  ol: before: "0. ", regexBefore: "(?:-|\\*|\\d+\\.)\\s"
+  task: before: "- [ ] ", regexBefore: "(?:- \\[ ]|- \\[x]|- \\[X]|-|\\*)\\s"
+  taskdone: before: "- [x] ", regexBefore: "(?:- \\[ ]|- \\[x]|- \\[X]|-|\\*)\\s"
+  blockquote: before: "> "
 ```
 
 Read this [config file](https://github.com/zhuochun/zhuochun.github.io/blob/cb34e3c16d42c52b281c34920ad55bbca223ac23/_mdwriter.cson) for an example.
