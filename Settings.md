@@ -27,7 +27,7 @@ Create a `_mdwriter.cson` file under your project/blog. Refer to [this full docu
 
 For all settings listed in project specific settings section, you can set them globally.
 
-Go and edit in `Atom -> Your Config` file, find `'markdown-writer':` key and append the configurations under it.
+Edit in `Atom -> Your Config` file, find `'markdown-writer':` key and append the configurations under it.
 
 This is an example of advance configuration:
 
@@ -37,18 +37,20 @@ This is an example of advance configuration:
   'siteLinkPath': '/Users/zhuochun/Dropbox/blog/links.cson'
   # use Hexo front matter format
   'frontMatter': """
-  layout: <layout>
+  layout: "custom-layout"
   title: "<title>"
   date: "<date>"
   ---
   """
-  # use Jekyll highlight code block
-  # change this requires reload, shift-cmd-P -> Window Reload
-  'codeblock':
-    'before': '{% highlight %}\n'
-    'after': '\n{% endhighlight %}'
-    'regexBefore': '{% highlight(?: .+)? %}\n'
-    'regexAfter': '\n{% endhighlight %}'
-  # use Octopress img tag
-  'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
+  'textStyles':
+    # use _ for italic
+    'italic': 'before': "_", 'after': "_"
+    # use Jekyll highlight code block
+    'codeblock':
+      'before': '{% highlight %}\n'
+      'after': '\n{% endhighlight %}'
+      'regexBefore': '{% highlight(?: .+)? %}\n'
+      'regexAfter': '\n{% endhighlight %}'
+    # use Octopress img tag
+    'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
 ```
