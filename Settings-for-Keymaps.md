@@ -1,10 +1,14 @@
-Since version v1.5.0, Markdown Writer has removed all default keymaps existed in previous versions. It gives users more control over the keymaps.
+Since version `v1.5.0`, Markdown Writer has removed the default keymaps existed in previous versions.
+
+> To bring back the keymaps, use command `Markdown Writer: Create Default Keymaps`.
+
+> Too troublesome to remember all the keymaps? Try [tool-bar-markdown-writer](https://atom.io/packages/tool-bar-markdown-writer).
 
 ### Add your keymaps
 
-To add the original default keymaps, **just run command `Markdown Writer: Create Default Keymaps`** (`cmd + shift + p`).
+To add the original default keymaps, **run command (`cmd + shift + p`), enter `Markdown Writer: Create Default Keymaps`**.
 
-It will open your keymap configuration file and append the list of Markdown Writer keymaps in it. You can modify the keymaps as needed.
+It will open your keymap configuration file and append the list of default Markdown Writer keymaps in it. You can modify the keymaps as needed.
 
 Alternatively, you can manually edit in your keymap configuration file (`Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
 
@@ -28,10 +32,26 @@ Alternatively, you can manually edit in your keymap configuration file (`Atom` -
   'shift-cmd-"': "markdown-writer:toggle-codeblock-text"
   "cmd-j cmd-p": "markdown-writer:jump-to-previous-heading"
   "cmd-j cmd-n": "markdown-writer:jump-to-next-heading"
-  "cmd-j cmd-d": "markdown-writer:jump-between-reference-definition"
+  "cmd-j cmd-d": "markdown-writer:jump-to-reference-definition"
   "cmd-j cmd-t": "markdown-writer:jump-to-next-table-cell"
 ```
 
-Markdown Writer provides more commands, refer to these [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21) that you can map.
+### Keymaps (Advance)
 
-Happy writing :pencil2: 
+If you are a [atom/vim-mode](https://github.com/atom/vim-mode) user, here are some keymaps I used:
+
+``` coffee
+"atom-text-editor.vim-mode.normal-mode":
+  "g x": "markdown-writer:open-link-in-browser"
+  "g k": "markdown-writer:jump-to-reference-definition"
+  "[ h": "markdown-writer:jump-to-previous-heading"
+  "] h": "markdown-writer:jump-to-next-heading"
+
+"atom-text-editor.vim-mode.insert-mode":
+  "| i": "markdown-writer:insert-table"
+  "| |": "markdown-writer:jump-to-next-table-cell"
+```
+
+Markdown Writer provides a lot more commands, refer to the list of all available [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21).
+
+Happy writing :pencil2:
