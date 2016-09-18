@@ -46,10 +46,19 @@ If you are a [atom/vim-mode](https://github.com/atom/vim-mode) user, here are so
   "g k": "markdown-writer:jump-to-reference-definition"
   "[ h": "markdown-writer:jump-to-previous-heading"
   "] h": "markdown-writer:jump-to-next-heading"
+  ", o": "markdown-writer:toggle-ol"
+  ", u": "markdown-writer:toggle-ul"
+  ", t": "markdown-writer:toggle-task"
+  ", T": "markdown-writer:toggle-taskdone"
 
 "atom-text-editor.vim-mode.insert-mode":
   "| i": "markdown-writer:insert-table"
   "| |": "markdown-writer:jump-to-next-table-cell"
+
+"atom-text-editor.vim-mode.visual-mode":
+  "_": "markdown-writer:toggle-italic-text"
+  "8": "markdown-writer:toggle-bold-text"
+  "`": "markdown-writer:toggle-code-text"
 ```
 
 Markdown Writer provides a lot more commands, refer to the list of all available [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21).
