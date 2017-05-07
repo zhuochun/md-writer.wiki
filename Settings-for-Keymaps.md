@@ -38,10 +38,10 @@ Alternatively, you can manually edit in your keymap configuration file (`Atom` -
 
 ### Keymaps (Advance)
 
-If you are a [atom/vim-mode](https://github.com/atom/vim-mode) user, here are some keymaps I used:
+If you are a [vim-mode-plus](https://github.com/t9md/atom-vim-mode-plus) user, here are some keymaps I used:
 
 ``` coffee
-"atom-text-editor.vim-mode.normal-mode":
+"atom-text-editor.vim-mode-plus.normal-mode":
   "g x": "markdown-writer:open-link-in-browser"
   "g k": "markdown-writer:jump-to-reference-definition"
   "[ h": "markdown-writer:jump-to-previous-heading"
@@ -51,15 +51,17 @@ If you are a [atom/vim-mode](https://github.com/atom/vim-mode) user, here are so
   ", t": "markdown-writer:toggle-task"
   ", T": "markdown-writer:toggle-taskdone"
 
-"atom-text-editor.vim-mode.insert-mode":
-  "| i": "markdown-writer:insert-table"
+"atom-text-editor.vim-mode-plus.insert-mode":
+  "| t": "markdown-writer:insert-table"
   "| |": "markdown-writer:jump-to-next-table-cell"
 
-"atom-text-editor.vim-mode.visual-mode":
+"atom-text-editor.vim-mode-plus.visual-mode":
   "_": "markdown-writer:toggle-italic-text"
   "8": "markdown-writer:toggle-bold-text"
   "`": "markdown-writer:toggle-code-text"
 ```
+
+_If you use [vim-mode](https://github.com/atom/vim-mode), change `.vim-mode-plus` to `.vim-mode`._
 
 Markdown Writer provides a lot more commands, refer to the list of all available [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21).
 
