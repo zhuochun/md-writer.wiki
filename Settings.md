@@ -66,9 +66,9 @@ date: "<date>"
   'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
 ```
 
-#### Use Different Unordered List
+#### Use Different Unordered List Styles
 
-To have different unordered list styles at different indentation:
+To enable different unordered list styles at different indentation, E.g.
 
 ```
 - Indentation 0
@@ -76,7 +76,7 @@ To have different unordered list styles at different indentation:
     + Indentation 2
 ```
 
-Config:
+Add config:
 
 ``` coffee
 'markdown-writer':
@@ -87,16 +87,19 @@ Config:
 
 #### Use same ordered list
 
-To have same `1. ` as the ordered list style:
+To use `1. ` as the ordered list style, E.g.
 
 ```
-1. Default is incremental
+1. First Point
+1. Second Point
+1. Third Point
+
+1. The default is auto-increment
 2. You can use command `Correct Ordered List Numbers`
 3. To correct the numbers
-
-1. This is the version that use 1. alwasy
-1. Second point
 ```
+
+Add config:
 
 ``` coffee
 'markdown-writer':
