@@ -1,56 +1,85 @@
-### Basic Settings
+# Basic Settings
 
-Basic settings are available in settings. To go to Settings: `cmd-,` -> Packages -> Markdown-Writer -> Settings.
+A basic set of settings are available in Settings page: `cmd-,` -> `Packages` -> `Markdown-Writer` -> `Settings`.
 
 > If you do not see any settings (due to a [Atom's bug][3ecd2daa]), please activate Markdown-Writer using command (e.g. Open Cheat Sheet). Then close and reopen the Settings page.
 
   [3ecd2daa]: https://github.com/atom/settings-view/issues/356 "Viewing a package's settings should activate it"
 
-The list of default configurations:
+Refer to [Settings for Front Matters][07ca21d2] on how to configure URLs to categories/posts/tags definitions.
 
-- **siteEngine**: The static engine of your blog.
-- **siteLocalDir**: The path to the directory of your blog.
-- **siteDraftsDir**: The sub-path to your drafts from the `siteLocalDir`. Default is `_draft/`.
-- **sitePostsDir**: The sub-path to your posts from the `siteLocalDir`. Default is `_posts/{year}`. You can use `{year}`, `{month}` and `{day}`.
-- **siteImagesDir**: The sub-path to your images from the `siteLocalDir`. Default is `images/{year}/{month}/`.
-- **newPostFileName**: The filename format of new posts created. Default is `{year}-{month}-{day}-{title}{extension}`.
-- **fileExtension**: The file extension of your posts/drafts. Default is `.markdown`.
-- **urlForTags**: The URL to tags `JSON` file. Refer to next section.
-- **urlForPosts**: The URL to posts `JSON` file. Refer to next section.
-- **urlForCategories**: The URL to categories `JSON` file. Refer to next section.
+  [07ca21d2]: https://github.com/zhuochun/md-writer/wiki/Settings-for-Front-Matters "Settings for Front Matters"
 
-### Project Specific Settings
+# Advance Settings
 
-Create a `_mdwriter.cson` file under your project/blog. Refer to [this full documentation](https://github.com/zhuochun/md-writer/wiki/Settings-for-individual-projects).
+Markdown-Writer provides additional set of customisations ([full list][d75bb6e8]) to overwrite the default behaviours.
 
-### Global Advance Settings
+  [d75bb6e8]: https://github.com/zhuochun/md-writer/blob/master/lib/config.cson "Config.cson"
 
-For all settings listed in project specific settings section, you can set them globally.
+## Apply Settings Globally
+  
+Go to menu `Atom` -> `Config...`, find or add `"markdown-writer":` key and append the configurations under it.
 
-Edit in `Atom -> Your Config` file, find `'markdown-writer':` key and append the configurations under it.
+``` coffee
+"*": # the first line you see in config.cson
+  "...": # other plugins installed
+  "markdown-writer":
+    siteEngine: "jekyll" # add any additional configurations here, with indentation
+```
 
-This is an example of advance configuration:
+## Apply settings to Specific Projects
 
-``` cson
+Open your project in Atom, trigger command `Markdown Writer: Create Project Configs`. This will create a `_mdwriter.cson` file under your project/blog root, with all the [default settings][d75bb6e8].
+
+Edit any settings, then run command `Window: Reload` or use menu: `View -> Developer -> Reload Window` to source the changes.
+
+If you want to fallback some settings to your global configs, remember to delete those settings.
+
+Read this [config file](https://github.com/zhuochun/zhuochun.github.io/blob/cb34e3c16d42c52b281c34920ad55bbca223ac23/_mdwriter.cson) for an example.
+
+### Example Customizations
+
+#### Change Front Matter
+
+``` coffee
 'markdown-writer':
-  # sync the saved links in dropbox
-  'siteLinkPath': '/Users/zhuochun/Dropbox/blog/links.cson'
-  # use Hexo front matter format
   'frontMatter': """
-  layout: "custom-layout"
-  title: "<title>"
-  date: "<date>"
-  ---
+layout: "custom-layout"
+title: "<title>"
+date: "<date>"
+---
   """
+```
+
+#### Use `*` instead `_` for Italic Style
+
+``` coffee
+'markdown-writer':
   'textStyles':
-    # use _ for italic
-    'italic': 'before': "_", 'after': "_"
-    # use Jekyll highlight code block
-    'codeblock':
-      'before': '{% highlight %}\n'
-      'after': '\n{% endhighlight %}'
-      'regexBefore': '{% highlight(?: .+)? %}\n'
-      'regexAfter': '\n{% endhighlight %}'
-    # use Octopress img tag
-    'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
+    'italic': 'before': "*", 'after': "*"
+```
+
+#### Use Octopress Image Tag
+
+``` coffee
+'markdown-writer':
+  'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
+```
+
+#### Use Different Unorder List
+
+``` coffee
+'markdown-writer':
+  ulBullet0: "-" # indentation = 0
+  ulBullet1: "*" # indentation = 1
+  ulBullet2: "+" # indentation = 2
+```
+
+#### Change Image Directory
+
+Put under current file's `directory/images/file-name/*.jpg`
+
+``` coffee
+'markdown-writer':
+  siteImagesDir: "{directory}/images/{slug}/"
 ```
