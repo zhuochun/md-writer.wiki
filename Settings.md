@@ -66,13 +66,48 @@ date: "<date>"
   'imageTag': "{% img <align> <src> <width> <height> '{alt}' %}"
 ```
 
-#### Use Different Unorder List
+#### Use Different Unordered List
+
+To have different unordered list styles at different indentation:
+
+```
+- Indentation 0
+  * Indentation 1
+    + Indentation 2
+```
+
+Config:
 
 ``` coffee
 'markdown-writer':
   ulBullet0: "-" # indentation = 0
   ulBullet1: "*" # indentation = 1
   ulBullet2: "+" # indentation = 2
+```
+
+#### Use same ordered list
+
+To have same `1. ` as the ordered list style:
+
+```
+1. Default is incremental
+2. You can use command `Correct Ordered List Numbers`
+3. To correct the numbers
+
+1. This is the version that use 1. alwasy
+1. Second point
+```
+
+``` coffee
+'markdown-writer':
+  # use 1. when press enter
+  orderedNewLineNumberContinuation: false
+  # use 1. when change a list to ordered list
+  lineStyles:
+    ol:
+      before: "1. "
+      regexMatchBefore: "(?:\\d+[\\.\\)]|[a-zA-Z]+[\\.\\)])\\s"
+      regexBefore: "(?:-|\\*|\\+|\\.|\\d+[\\.\\)]|[a-zA-Z]+[\\.\\)])\\s"
 ```
 
 #### Change Image Directory
