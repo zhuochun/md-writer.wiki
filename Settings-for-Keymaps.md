@@ -13,9 +13,10 @@ It will open your keymap configuration file and append the list of default Markd
 Alternatively, you can manually edit in your keymap configuration file (`Atom` -> `Open Your Keymap`). These are the default set of keymaps provided (OSX):
 
 ``` coffee
-".platform-darwin atom-text-editor[data-grammar~='gfm']":
+".platform-darwin atom-text-editor:not([mini])":
   "shift-cmd-K": "markdown-writer:insert-link"
   "shift-cmd-I": "markdown-writer:insert-image"
+  "cmd-v":       "markdown-writer:insert-image-clipboard"
   "cmd-i":       "markdown-writer:toggle-italic-text"
   "cmd-b":       "markdown-writer:toggle-bold-text"
   "cmd-'":       "markdown-writer:toggle-code-text"
@@ -36,7 +37,7 @@ Alternatively, you can manually edit in your keymap configuration file (`Atom` -
   "cmd-j cmd-t": "markdown-writer:jump-to-next-table-cell"
 ```
 
-### Keymaps (Advance)
+### Add vim-mode-plus keymaps
 
 If you are a [vim-mode-plus](https://github.com/t9md/atom-vim-mode-plus) user, here are some keymaps I used:
 
