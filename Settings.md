@@ -80,9 +80,10 @@ Add config:
 
 ``` coffee
 'markdown-writer':
-  ulBullet0: "-" # indentation = 0
-  ulBullet1: "*" # indentation = 1
-  ulBullet2: "+" # indentation = 2
+  templateVariables:
+    ulBullet0: "-" # indentation = 0
+    ulBullet1: "*" # indentation = 1
+    ulBullet2: "+" # indentation = 2
 ```
 
 #### Use same ordered list
