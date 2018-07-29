@@ -1,3 +1,22 @@
+## Setup Custom Fields
+
+1. Add new config `frontMatterCustomFields` to your config. This stores key-value pair (`fieldName: defaultValue`).
+2. Update your `frontMatter` template, by reference to the `fieldName`.
+
+```
+frontMatterCustomFields:
+  author: "Your Name Here"
+
+frontMatter: """
+ ---
+ layout: "{layout}"
+ title: "{title}"
+ author: "{author}"
+ date: "{date}"
+ ---
+"""
+```
+
 ## Setup Tags/Categories/Posts
 
 ![Manage Tags](http://i.imgur.com/amt2m0Y.png)
