@@ -42,27 +42,33 @@ Alternatively, you can manually edit in your keymap configuration file (`Atom` -
 If you are a [vim-mode-plus](https://github.com/t9md/atom-vim-mode-plus) user, here are some keymaps I used:
 
 ``` coffee
-"atom-text-editor.vim-mode-plus.normal-mode":
-  "g x": "markdown-writer:open-link-in-browser"
-  "g k": "markdown-writer:jump-to-reference-definition"
-  "[ h": "markdown-writer:jump-to-previous-heading"
-  "] h": "markdown-writer:jump-to-next-heading"
+"atom-text-editor.vim-mode-plus.normal-mode[data-grammar='text md']":
+  "g x":   "markdown-writer:open-link-in-browser"
+  "g k":   "markdown-writer:jump-to-reference-definition"
+  "[ h":   "markdown-writer:jump-to-previous-heading"
+  "] h":   "markdown-writer:jump-to-next-heading"
+  ", o":   "markdown-writer:toggle-ol"
+  ", u":   "markdown-writer:toggle-ul"
+  ", t":   "markdown-writer:toggle-task"
+  ", T":   "markdown-writer:toggle-taskdone"
+  "z a":   "markdown-writer:fold-headings"
+  "z O":   "markdown-writer:focus-current-heading"
+  "z l":   "markdown-writer:fold-links"
+  "enter": "markdown-writer:insert-new-line"
+
+"atom-text-editor.vim-mode-plus.insert-mode[data-grammar='text md']":
+  "| t": "markdown-writer:insert-table"
+  "| |": "markdown-writer:jump-to-next-table-cell"
+
+"atom-text-editor.vim-mode-plus.visual-mode[data-grammar='text md']":
+  "_": "markdown-writer:toggle-italic-text"
+  "8": "markdown-writer:toggle-bold-text"
+  "`": "markdown-writer:toggle-code-text"
   ", o": "markdown-writer:toggle-ol"
   ", u": "markdown-writer:toggle-ul"
   ", t": "markdown-writer:toggle-task"
   ", T": "markdown-writer:toggle-taskdone"
-
-"atom-text-editor.vim-mode-plus.insert-mode":
-  "| t": "markdown-writer:insert-table"
-  "| |": "markdown-writer:jump-to-next-table-cell"
-
-"atom-text-editor.vim-mode-plus.visual-mode":
-  "_": "markdown-writer:toggle-italic-text"
-  "8": "markdown-writer:toggle-bold-text"
-  "`": "markdown-writer:toggle-code-text"
 ```
-
-_If you use [vim-mode](https://github.com/atom/vim-mode), change `.vim-mode-plus` to `.vim-mode`._
 
 Markdown Writer provides a lot more commands, refer to the list of all available [activation commands](https://github.com/zhuochun/md-writer/blob/master/package.json#L21).
 
