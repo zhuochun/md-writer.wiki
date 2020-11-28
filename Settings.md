@@ -37,7 +37,7 @@ If you want to fallback some settings to your global configs, remember to delete
 
 Read this [config file](https://github.com/zhuochun/zhuochun.github.io/blob/cb34e3c16d42c52b281c34920ad55bbca223ac23/_mdwriter.cson) for an example.
 
-### Example Customizations
+### Example Customization
 
 #### Change Front Matter
 
@@ -86,6 +86,23 @@ Add config:
     ulBullet2: "+" # indentation = 2
 ```
 
+#### Use Ordered List Styles
+
+To use unordered list styles at the second indentation, E.g.
+
+```
+1. Indentation 0
+   - Indentation 1
+```
+
+Add config:
+
+``` coffee
+'markdown-writer':
+  templateVariables:
+    olBullet1: "-"
+```
+
 #### Use same ordered list
 
 To use `1. ` as the ordered list style, E.g.
@@ -121,4 +138,15 @@ Put under current file's `directory/images/file-name/*.jpg`
 ``` coffee
 'markdown-writer':
   siteImagesDir: "{directory}/images/{slug}/"
+```
+
+#### Support Hugo Academic Theme Structure
+
+Refer to [issue](https://github.com/zhuochun/md-writer/issues/301). Use config:
+
+``` coffee
+'markdown-writer':
+  sitePostsDir: "posts/"
+  newPostFileName: "{slug}/index.md"
+  siteImagesDir: "{directory}/assets/"
 ```
